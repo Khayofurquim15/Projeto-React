@@ -19,19 +19,22 @@ function App() {
 
   const inputNome = useRef();
   const inputEmail = useRef();
+  const inputIdade = useRef();
 
   const addUsuario = () => {
 
     const usuarioNome = inputNome.current.value;
     const usuarioEmail = inputEmail.current.value;
+    const usuarioIdade = inputIdade.current.value;
     const novaLista = [...listaUsuarios]; // cria o novo array //
 
     const usuario = {
       nome: usuarioNome,
-      email: usuarioEmail
+      email: usuarioEmail,
+      idade: usuarioIdade
     };    
 
-    if(!usuarioNome == '' && !usuarioEmail == ''){
+    if(!usuarioNome == '' && !usuarioEmail == '' && !usuarioIdade <= 0){
     novaLista.push(usuario); // adiciona o item //
     setListaUsuarios(novaLista); // vai alterar o array todo //
     console.log('Pessoa adicionada com sucesso!');
@@ -43,6 +46,7 @@ function App() {
 
     inputNome.current.value = '';
     inputEmail.current.value = '';
+    inputIdade.current.value = '';
   };
 
   return (
@@ -55,6 +59,7 @@ function App() {
 
           <input ref={inputNome} type="text" placeholder="Digite o nome..." />
           <input ref={inputEmail} type="email" placeholder="Digite o Email..." />
+          <input ref={inputIdade} type="number" placeholder="Digite a idade..."/>
 
           <button onClick={()=> addUsuario()} >Adicionar</button>
 

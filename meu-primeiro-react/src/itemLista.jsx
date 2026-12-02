@@ -12,6 +12,7 @@ const ItemLista = ({ItemLista, listaUsuarios, setListaUsuarios}) => {
           <li>
             <p> {ItemLista.nome} </p>
             <p> {ItemLista.email} </p>
+            <p> {ItemLista.idade} </p>
             <button onClick={()=> removerUsuario()} >Excluir</button>
           </li>
     );
