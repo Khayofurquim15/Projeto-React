@@ -35,11 +35,21 @@ li{
     font-size: 1.2em;
     display: flex;
     align-items: center;
-    justify-content: space-evenly;
+    justify-content: space-between;
     width: 400px;
     margin: auto;
     padding: 5px;
     background-color: lightgray;
     border-radius: 5px;
     border: 1px solid rgba(0, 0, 0, 0.329);
+    margin-bottom: 15px;
+}
+
+li p.item-email {
+    font-size: 0.8em;
+    color: rgba(0, 0, 0, 0.596);
+}
+
+section.container-lista > p{
+    text-align: center;
 }
