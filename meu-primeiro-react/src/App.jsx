@@ -21,20 +21,26 @@ function App() {
   const inputPreco = useRef();
 
   const addProduto = () => {
+
     const prodNome = inputNome.current.value;
     const prodPreco = inputPreco.current.value;
+    const novaLista = [...listaMercado]; // cria o novo array //
 
     const produto = {
       nome: prodNome,
       preco: prodPreco
     };    
 
-    const novaLista = [...listaMercado]; // cria o novo array //
+    if(!prodNome == '' && !prodPreco <= 0){
     novaLista.push(produto); // adiciona o item //
-    console.log(novaLista);
-
     setListaMercado(novaLista); // vai alterar o array todo //
-    
+    console.log('Item adicionado com sucesso!');
+
+    }else{
+      console.log('Error');
+      window.alert('[ERROR] Digite algo...');
+    };
+
     inputNome.current.value = '';
     inputPreco.current.value = '';
   };
