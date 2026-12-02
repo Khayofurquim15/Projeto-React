@@ -1,18 +1,18 @@
 import React from "react";
 
-const ItemLista = ({ItemLista, listaMercado, setListaMercado}) => {
-    const removerProd = () => {
-        const novaLista = [...listaMercado]
+const ItemLista = ({ItemLista, listaUsuarios, setListaUsuarios}) => {
+    const removerUsuario = () => {
+        const novaLista = [...listaUsuarios]
         const listaFiltrada = novaLista.filter((prod)=> prod !== ItemLista);
 
-        setListaMercado(listaFiltrada)
+        setListaUsuarios(listaFiltrada)
     };
 
     return(
           <li>
             <p> {ItemLista.nome} </p>
-            <p> {ItemLista.preco} </p>
-            <button onClick={()=> removerProd()} >Excluir</button>
+            <p> {ItemLista.email} </p>
+            <button onClick={()=> removerUsuario()} >Excluir</button>
           </li>
     );
 };

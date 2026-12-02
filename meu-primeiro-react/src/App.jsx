@@ -2,14 +2,14 @@ import { useRef, useState } from "react";
 import ItemLista from "./itemLista";
 
 function App() {
-  // const listaMercado = ['banana', 'arroz']
-  // listaMercado = []
+  // const listaUsuarios = ['pedro', 'joao']
+  // listaUsuarios = []
 
-  let [listaMercado, setListaMercado] = useState([
+  let [listaUsuarios, setListaUsuarios] = useState([
 
   ]); // setListaMercado([]) acessar o array
 
-  console.log(listaMercado);
+  console.log(listaUsuarios);
 
   // hook
   // useState - cria uma variavel de estado
@@ -18,23 +18,23 @@ function App() {
   // useRef 
 
   const inputNome = useRef();
-  const inputPreco = useRef();
+  const inputEmail = useRef();
 
-  const addProduto = () => {
+  const addUsuario = () => {
 
-    const prodNome = inputNome.current.value;
-    const prodPreco = inputPreco.current.value;
-    const novaLista = [...listaMercado]; // cria o novo array //
+    const usuarioNome = inputNome.current.value;
+    const usuarioEmail = inputEmail.current.value;
+    const novaLista = [...listaUsuarios]; // cria o novo array //
 
-    const produto = {
-      nome: prodNome,
-      preco: prodPreco
+    const usuario = {
+      nome: usuarioNome,
+      email: usuarioEmail
     };    
 
-    if(!prodNome == '' && !prodPreco <= 0){
-    novaLista.push(produto); // adiciona o item //
-    setListaMercado(novaLista); // vai alterar o array todo //
-    console.log('Item adicionado com sucesso!');
+    if(!usuarioNome == '' && !usuarioEmail == ''){
+    novaLista.push(usuario); // adiciona o item //
+    setListaUsuarios(novaLista); // vai alterar o array todo //
+    console.log('Pessoa adicionada com sucesso!');
 
     }else{
       console.log('Error');
@@ -42,22 +42,33 @@ function App() {
     };
 
     inputNome.current.value = '';
-    inputPreco.current.value = '';
+    inputEmail.current.value = '';
   };
 
   return (
     <>
+      <h1>Lista de Usuarios</h1>        
 
-      <h1>Lista de Mercdo</h1>
+      <main>
 
-      <input ref={inputNome} type="text" placeholder="Digite um item..." />
-      <input ref={inputPreco} type="number" placeholder="Digite o preço..." step={0.01} />
+        <section className="container-form" >
 
-      <button onClick={()=> addProduto()} >Adicionar</button>
+          <input ref={inputNome} type="text" placeholder="Digite o nome..." />
+          <input ref={inputEmail} type="email" placeholder="Digite o Email..." />
 
-      {listaMercado.length > 0? <ul>
-          {listaMercado.map((item, index)=> <ItemLista key={index} ItemLista={item} listaMercado={listaMercado} setListaMercado={setListaMercado} />)}
-        </ul>: <p>Nenhum produto ainda...</p> }
+          <button onClick={()=> addUsuario()} >Adicionar</button>
+
+        </section>
+
+        <section className="container-lista" >
+
+          {listaUsuarios.length > 0? <ul>
+          {listaUsuarios.map((item, index)=> <ItemLista key={index} ItemLista={item} listaUsuarios={listaUsuarios} setListaUsuarios={setListaUsuarios} />)}
+          </ul>: <p>Nenhum usuario ainda...</p> }
+
+        </section>
+
+      </main>
 
     </>
   );
