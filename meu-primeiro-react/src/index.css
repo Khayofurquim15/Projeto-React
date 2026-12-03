@@ -15,7 +15,7 @@ main{
     margin: auto;
 }
 
-section.container-form{
+form{
     background-color: lightgray;
     padding: 15px;
     display: flex;

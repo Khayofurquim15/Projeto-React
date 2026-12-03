@@ -35,9 +35,10 @@ function App() {
     };    
 
     if(!usuarioNome == '' && !usuarioEmail == '' && !usuarioIdade <= 0){
-    novaLista.push(usuario); // adiciona o item //
-    setListaUsuarios(novaLista); // vai alterar o array todo //
-    console.log('Pessoa adicionada com sucesso!');
+
+      novaLista.push(usuario); // adiciona o item //
+      setListaUsuarios(novaLista); // vai alterar o array todo //
+      console.log('Pessoa adicionada com sucesso!');
 
     }else{
       console.log('Error');
@@ -55,20 +56,20 @@ function App() {
 
       <main>
 
-        <section className="container-form" >
+        <form method="post" autoComplete="on" >
+          <input ref={inputNome} type="text" required placeholder="Digite o nome..."  />
+          <input ref={inputEmail} type="email" required placeholder="Digite o Email..." />
+          <input ref={inputIdade} type="number" required placeholder="Digite a idade..."/>
 
-          <input ref={inputNome} type="text" placeholder="Digite o nome..." />
-          <input ref={inputEmail} type="email" placeholder="Digite o Email..." />
-          <input ref={inputIdade} type="number" placeholder="Digite a idade..."/>
-
-          <button onClick={()=> addUsuario()} >Adicionar</button>
-
-        </section>
+          <input type="submit" value="Enviar" onClick={()=> addUsuario()} />
+        </form>
 
         <section className="container-lista" >
 
           {listaUsuarios.length > 0? <ul>
-          {listaUsuarios.map((item, index)=> <ItemLista key={index} ItemLista={item} listaUsuarios={listaUsuarios} setListaUsuarios={setListaUsuarios} />)}
+
+            {listaUsuarios.map((item, index)=> <ItemLista key={index} ItemLista={item} listaUsuarios={listaUsuarios} setListaUsuarios={setListaUsuarios} />)}
+
           </ul>: <p>Nenhum usuario ainda...</p> }
 
         </section>
