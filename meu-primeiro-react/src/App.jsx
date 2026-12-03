@@ -51,10 +51,11 @@ function App() {
   };
 
   return (
-    <>
-      <h1>Lista de Usuarios</h1>        
+    <div className="grid-container">
 
       <main>
+
+        <h1>Lista de Usuarios</h1>        
 
         <form method="post" autoComplete="on" >
           <input ref={inputNome} type="text" required placeholder="Digite o nome..."  />
@@ -76,7 +77,7 @@ function App() {
 
       </main>
 
-    </>
+    </div>
   );
 }
 

@@ -4,31 +4,50 @@
     font-family: Arial, Helvetica, sans-serif;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+}
+.grid-container{
+    background-image: linear-gradient(to top, rgb(14, 14, 173), rgb(116, 3, 139));
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: 1fr;
+    column-gap: 20px;
 }
 h1{
     text-align: center;
     margin-top: 50px;
     margin-bottom: 10px;
+    color: white;
 }
-main{
-    width: 500px;
-    margin: auto;
+main{  
+    grid-column:  2/ 3;
+}
+@media screen and (min-width: 600px) {
+    main{
+        width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
 }
 
 form{
-    background-color: lightgray;
+    background-color: white;
     padding: 15px;
     display: flex;
     flex-flow: column nowrap;
     gap: 15px;
     margin-bottom: 15px;
-    border-radius: 5px;
+    border-radius: 10px;
 }
 
 input,
 button{
     padding: 10px;
     font-size: 0.9em;
+    border-radius: 5px;
+    border: 1px solid rgb(226, 226, 226);
 }
 
 li{
