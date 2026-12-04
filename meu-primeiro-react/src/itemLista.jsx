@@ -1,4 +1,5 @@
 import React from "react";
+// um componente em React //
 
 const ItemLista = ({ItemLista, listaUsuarios, setListaUsuarios}) => {
     const removerUsuario = () => {
@@ -10,15 +11,22 @@ const ItemLista = ({ItemLista, listaUsuarios, setListaUsuarios}) => {
 
     return(
           <li>
-            <div className="container" >
-                <p> {ItemLista.nome} </p>
-                <p className="item-email" > {ItemLista.email} </p>
+            <div className="container-principal">
+                <div className="icone-usuario"><i className="fa-solid fa-circle-user"></i></div>
+                <div className="container" >
+                    <div>
+                        <p>{ItemLista.nome} </p>
+                                -
+                        <p>{ItemLista.idade}</p>
+                    </div>
+                
+                    <p className="item-email" > {ItemLista.email} </p>
+                </div>
             </div>
-            
-            <p> Idade: {ItemLista.idade}</p>
+
             <button onClick={()=> removerUsuario()} >Excluir</button>
           </li>
     );
 };
 
-export default ItemLista;
+export default ItemLista; // exporta o componente //

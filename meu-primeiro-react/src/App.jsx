@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import ItemLista from "./itemLista";
+import ItemLista from "./itemLista"; // chama o componente //
 
 function App() {
   // const listaUsuarios = ['pedro', 'joao']
@@ -7,14 +7,13 @@ function App() {
 
   let [listaUsuarios, setListaUsuarios] = useState([
 
-  ]); // setListaMercado([]) acessar o array
+  ]); // setListaMercado([]) acessar o array principal //
 
   console.log(listaUsuarios);
 
   // hook
   // useState - cria uma variavel de estado
   // ele não retorna uma informação, retorna o array [variavel, função]
-
   // useRef 
 
   const inputNome = useRef();
@@ -26,7 +25,7 @@ function App() {
     const usuarioNome = inputNome.current.value;
     const usuarioEmail = inputEmail.current.value;
     const usuarioIdade = inputIdade.current.value;
-    const novaLista = [...listaUsuarios]; // cria o novo array //
+    const novaLista = [...listaUsuarios]; // cria o array com tudo do outro //
 
     const usuario = {
       nome: usuarioNome,
@@ -62,7 +61,7 @@ function App() {
           <input ref={inputEmail} type="email" required placeholder="Digite o Email..." />
           <input ref={inputIdade} type="number" required placeholder="Digite a idade..."/>
 
-          <input type="submit" value="Enviar" onClick={()=> addUsuario()} />
+          <input type="submit" value="Cadastrar" onClick={()=> addUsuario()} />
         </form>
 
         <section className="container-lista" >
