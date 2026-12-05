@@ -13,14 +13,11 @@ const ItemLista = ({ItemLista, listaUsuarios, setListaUsuarios}) => {
           <li>
             <div className="container-principal">
                 <div className="icone-usuario"><i className="fa-solid fa-circle-user"></i></div>
+
                 <div className="container" >
-                    <div>
-                        <p>{ItemLista.nome} </p>
-                                -
-                        <p>{ItemLista.idade}</p>
-                    </div>
-                
+                    <p className="item-nome" >{ItemLista.nome} </p>
                     <p className="item-email" > {ItemLista.email} </p>
+                    <p className="item-idade" >{ItemLista.idade} anos</p>
                 </div>
             </div>
 
