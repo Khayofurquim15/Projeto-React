@@ -8,4 +8,9 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server: {
+    watch: {
+      usePolling: true, // Força o Vite a checar os arquivos manualmente
+    },
+  },
 })
