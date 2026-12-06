@@ -9,8 +9,8 @@
 
 .container{
     background-image: linear-gradient(135deg, #480d79, #3d0a4d);
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    min-height: 100vh;
     display: grid;
 
     grid-template-columns: auto 90vw auto;
