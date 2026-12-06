@@ -10,17 +10,18 @@ function ItemLista({props, listaUsuarios, setListaUsuarios}) {
 
     return(
         <li>
-            <div className="foto-usuario" >
-                Imagem
+            <div className="container-li">
+                <div className="foto-usuario" >
+                    <i class="fa-solid fa-circle-user"></i>
+                </div>
+                <div className="container-inf" >
+                    <p className="item-nome" >{props.nome}</p>
+                    <p className="item-email" >{props.email}</p>
+                    <p className="item-idade" >{props.idade} anos</p>
+                </div>
             </div>
 
-            <div className="container" >
-                <p>{props.nome}</p>
-                <p>{props.email}</p>
-                <p>{props.idade} anos</p>
-            </div>
-
-            <button onClick={()=> removerUsuario()} >Excluir</button>
+            <button onClick={()=> removerUsuario()} ><i class="fa-solid fa-trash"></i></button>
         </li>
     );
 

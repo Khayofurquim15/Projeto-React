@@ -10,8 +10,6 @@ function App() {
   const inputEmail = useRef();
   const inputIdade = useRef();
 
-
-
   const addUsuario = () => {
 
     const usuario = {
@@ -35,8 +33,9 @@ function App() {
   return (
     <div className="container">
 
-      <div className='form-container' >
-          <h1>Cadastro de Usuarios</h1>
+      <main>
+      <h1>Cadastro de Usuarios</h1>
+      <div className='container-form' >
 
           <input ref={inputNome} type="text" name='nome' placeholder='Nome...' />
           <input ref={inputEmail} type="email" name="email" placeholder='Email...' />
@@ -45,15 +44,17 @@ function App() {
           <button onClick={()=> addUsuario()} >Cadastrar</button>
       </div>
 
-      {listaUsuarios.length > 0? <ul className='lista-container' >
+      {listaUsuarios.length > 0? <ul className='container-lista' >
 
         {listaUsuarios.map((user, index) => (
           <ItemLista key={index} props={user} listaUsuarios={listaUsuarios} setListaUsuarios={setListaUsuarios} />
         ))}
           
       </ul>: <p>Nenhum usuario ainda...</p> }
+    </main>
 
     </div>
+    
   );
 }
 
