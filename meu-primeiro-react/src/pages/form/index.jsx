@@ -50,6 +50,10 @@ function App() {
             <button onClick={()=> addUsuario()} >Cadastrar</button>
         </div>
 
+        <div className='lista-info' >
+          <p>Usuarios {listaUsuarios.length}</p>
+        </div>
+
         {listaUsuarios.length > 0? <ul className='container-lista' >
 
           {listaUsuarios.map((user, index) => (
