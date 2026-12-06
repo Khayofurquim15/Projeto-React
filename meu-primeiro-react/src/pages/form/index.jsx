@@ -19,9 +19,14 @@ function App() {
       idade: inputIdade.current.value
     };
 
-    const novaLista = [...listaUsuarios]
-    novaLista.push(usuario)
-    setListaUsuarios(novaLista)
+    if(inputNome.current.value !== '' && inputEmail.current.value !== '' && inputIdade.current.value !== ''){
+      const novaLista = [...listaUsuarios]
+      novaLista.push(usuario)
+      setListaUsuarios(novaLista)
+    }else{
+      window.alert('[ERROR]... Digite corretamente!')
+      console.log('[ERROR]')
+    }
 
     console.log(listaUsuarios)
 
@@ -34,24 +39,26 @@ function App() {
     <div className="container">
 
       <main>
-      <h1>Cadastro de Usuarios</h1>
-      <div className='container-form' >
 
-          <input ref={inputNome} type="text" name='nome' placeholder='Nome...' />
-          <input ref={inputEmail} type="email" name="email" placeholder='Email...' />
-          <input ref={inputIdade} type="number" name="idade" placeholder='Idade...'/>
+        <h1>Cadastro de Usuarios</h1>
+        <div className='container-form' >
 
-          <button onClick={()=> addUsuario()} >Cadastrar</button>
-      </div>
+            <input ref={inputNome} type="text" name='nome' placeholder='Nome...' />
+            <input ref={inputEmail} type="email" name="email" placeholder='Email...' />
+            <input ref={inputIdade} type="number" name="idade" placeholder='Idade...'/>
 
-      {listaUsuarios.length > 0? <ul className='container-lista' >
+            <button onClick={()=> addUsuario()} >Cadastrar</button>
+        </div>
 
-        {listaUsuarios.map((user, index) => (
-          <ItemLista key={index} props={user} listaUsuarios={listaUsuarios} setListaUsuarios={setListaUsuarios} />
-        ))}
+        {listaUsuarios.length > 0? <ul className='container-lista' >
+
+          {listaUsuarios.map((user, index) => (
+            <ItemLista key={index} props={user} listaUsuarios={listaUsuarios} setListaUsuarios={setListaUsuarios} />
+          ))}
           
-      </ul>: <p>Nenhum usuario ainda...</p> }
-    </main>
+        </ul>: <p>Nenhum usuario ainda...</p> }
+
+      </main>
 
     </div>
     

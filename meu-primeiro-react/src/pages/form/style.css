@@ -64,6 +64,7 @@ main > h1{
     background-image: linear-gradient(to left, #5a1791, #380b47);
     color: white;
     transition: transform 0.4s;
+    cursor: pointer;
 }
 .container-form > button:hover{
     transform: scale(1.02);
@@ -106,6 +107,7 @@ li button{
     border: none;
     background-color: white;
     transition: font-size 0.3s;
+    cursor: pointer;
 }
 li button:hover{
     font-size: 1.4em;
